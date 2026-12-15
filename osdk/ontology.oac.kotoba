@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2816
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.liftingequipmentmanufacture.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2816")
+  (:iri-base "https://itonami.cloud/ns/lifting-equipment-manufacture#")
+
+  (class :lifting-equipment-manufacture/UnitIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:lifting-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :lifting-equipment-manufacture/entityId)
+    (:required [:lifting-equipment-manufacture/entityId :lifting-equipment-manufacture/unitSerialNumber :lifting-equipment-manufacture/equipmentType :lifting-equipment-manufacture/ratedCapacityKg :lifting-equipment-manufacture/intakeTimestamp :lifting-equipment-manufacture/isConformityVerified])
+    (:invariant "A UnitIntakeRecord must have at least one associated ProofLoadTest before a LoadTestCertificate can be issued.")
+    (:meaning "governor"))
+
+  (class :lifting-equipment-manufacture/DesignRuleSet
+    (:extends [:kotoba/Resource])
+    (:implements [:lifting-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :lifting-equipment-manufacture/entityId)
+    (:required [:lifting-equipment-manufacture/entityId :lifting-equipment-manufacture/jurisdictionCode :lifting-equipment-manufacture/ruleVersion :lifting-equipment-manufacture/effectiveDate :lifting-equipment-manufacture/isActive])
+    (:invariant "A UnitIntakeRecord cannot proceed to proof-load testing unless isConformityVerified is true and at least one active DesignRuleSet is linked.")
+    (:meaning "validator"))
+
+  (class :lifting-equipment-manufacture/ProofLoadTest
+    (:extends [:kotoba/Resource])
+    (:implements [:lifting-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :lifting-equipment-manufacture/entityId)
+    (:required [:lifting-equipment-manufacture/entityId :lifting-equipment-manufacture/testLoadKg :lifting-equipment-manufacture/testDurationSeconds :lifting-equipment-manufacture/testTimestamp :lifting-equipment-manufacture/passResult :lifting-equipment-manufacture/deflectionMm])
+    (:invariant "A LoadTestCertificate must be flagged for renewal when expiryTimestamp is within 30 days of the current time.")
+    (:meaning "monitor"))
+
+  (class :lifting-equipment-manufacture/LoadTestCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:lifting-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :lifting-equipment-manufacture/entityId)
+    (:required [:lifting-equipment-manufacture/entityId :lifting-equipment-manufacture/certificateNumber :lifting-equipment-manufacture/issuedTimestamp :lifting-equipment-manufacture/expiryTimestamp :lifting-equipment-manufacture/issuingAuthority])
+    (:invariant "A RobotDispatchOrder cannot be created for a UnitIntakeRecord whose ProofLoadTest passResult is false.")
+    (:meaning "guardian"))
+
+  (class :lifting-equipment-manufacture/RobotDispatchOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:lifting-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :lifting-equipment-manufacture/entityId)
+    (:required [:lifting-equipment-manufacture/entityId :lifting-equipment-manufacture/robotId :lifting-equipment-manufacture/destinationZone :lifting-equipment-manufacture/dispatchTimestamp :lifting-equipment-manufacture/isCompleted])
+    (:invariant "Any ProofLoadTest linked to a GovernorPolicy with enforcementLevel 'blocking' must have passResult true before certificate issuance.")
+    (:meaning "enforcer"))
+
+  (class :lifting-equipment-manufacture/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:lifting-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :lifting-equipment-manufacture/entityId)
+    (:required [:lifting-equipment-manufacture/entityId :lifting-equipment-manufacture/policyName :lifting-equipment-manufacture/enforcementLevel :lifting-equipment-manufacture/lastModifiedTimestamp :lifting-equipment-manufacture/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance policy enforced by the Lifting Equipment Governor to control state transitions and compliance gates."))
+
+  (relation :lifting-equipment-manufacture/unitIntakeHasProofLoadTest
+    (:from :lifting-equipment-manufacture/UnitIntakeRecord)
+    (:to :lifting-equipment-manufacture/ProofLoadTest)
+    (:foreign-key :lifting-equipment-manufacture/entityId))
+
+  (relation :lifting-equipment-manufacture/proofLoadTestYieldsCertificate
+    (:from :lifting-equipment-manufacture/ProofLoadTest)
+    (:to :lifting-equipment-manufacture/LoadTestCertificate)
+    (:foreign-key :lifting-equipment-manufacture/entityId))
+
+  (relation :lifting-equipment-manufacture/unitIntakeConformsToDesignRuleSet
+    (:from :lifting-equipment-manufacture/UnitIntakeRecord)
+    (:to :lifting-equipment-manufacture/DesignRuleSet)
+    (:foreign-key :lifting-equipment-manufacture/entityId))
+
+  (relation :lifting-equipment-manufacture/robotDispatchOrderTargetsUnit
+    (:from :lifting-equipment-manufacture/RobotDispatchOrder)
+    (:to :lifting-equipment-manufacture/UnitIntakeRecord)
+    (:foreign-key :lifting-equipment-manufacture/entityId))
+
+  (relation :lifting-equipment-manufacture/governorPolicyGovernsProofLoadTest
+    (:from :lifting-equipment-manufacture/GovernorPolicy)
+    (:to :lifting-equipment-manufacture/ProofLoadTest)
+    (:foreign-key :lifting-equipment-manufacture/entityId))
+
+  (action :lifting-equipment-manufacture/register-unit-intake
+    (:target :lifting-equipment-manufacture/UnitIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new unit intake record when a manufactured lifting or handling unit arrives at the plant."))
+
+  (action :lifting-equipment-manufacture/conduct-proof-load-test
+    (:target :lifting-equipment-manufacture/ProofLoadTest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the results of an ASME B30/LOLER 1998 proof-load acceptance test on a unit."))
+
+  (action :lifting-equipment-manufacture/issue-load-test-certificate
+    (:target :lifting-equipment-manufacture/LoadTestCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a load-test certificate for a unit that has passed proof-load testing."))
+
+  (action :lifting-equipment-manufacture/dispatch-robot-for-unit
+    (:target :lifting-equipment-manufacture/RobotDispatchOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a robot dispatch order to move a manufactured unit to a designated plant zone."))
+
+  (action :lifting-equipment-manufacture/activate-governor-policy
+    (:target :lifting-equipment-manufacture/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enable or disable a governance policy to control compliance gates in the production workflow."))
+
+)
