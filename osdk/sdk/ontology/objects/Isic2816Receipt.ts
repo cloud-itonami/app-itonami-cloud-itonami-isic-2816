@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { UnitIntakeRecord } from './UnitIntakeRecord.js';
-import type { LoadTestCertificate } from './LoadTestCertificate.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { Isic2816SchemeEntry } from './Isic2816SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProofLoadTest {
+export namespace Isic2816Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deflectionMm'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'passResult'
-    | 'testDurationSeconds'
-    | 'testLoadKg'
-    | 'testTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly certificates: LoadTestCertificate.ObjectSet;
-    readonly governorPolicy: $SingleLinkAccessor<GovernorPolicy>;
-    readonly unitIntakeRecord: $SingleLinkAccessor<UnitIntakeRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2816SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,21 +52,9 @@ export namespace ProofLoadTest {
     /**
      *   property status: active
      *
-     *   display name: 'DeflectionMm'
-     */
-    readonly deflectionMm: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,27 +70,39 @@ export namespace ProofLoadTest {
     /**
      *   property status: active
      *
-     *   display name: 'PassResult'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passResult: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestDurationSeconds'
+     *   display name: 'ReceiptId'
      */
-    readonly testDurationSeconds: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TestLoadKg'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly testLoadKg: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly testTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace ProofLoadTest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProofLoadTest, ProofLoadTest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2816Receipt, Isic2816Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProofLoadTest.Props = keyof ProofLoadTest.Props,
-  > = $Osdk.Instance<ProofLoadTest, OPTIONS, K>;
+    K extends keyof Isic2816Receipt.Props = keyof Isic2816Receipt.Props,
+  > = $Osdk.Instance<Isic2816Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProofLoadTest.Props = keyof ProofLoadTest.Props,
+    K extends keyof Isic2816Receipt.Props = keyof Isic2816Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProofLoadTest extends $ObjectTypeDefinition {
+export interface Isic2816Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProofLoadTest';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2816Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProofLoadTest.ObjectSet;
-    props: ProofLoadTest.Props;
-    linksType: ProofLoadTest.Links;
-    strictProps: ProofLoadTest.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProofLoadTest';
-    description: 'A proof-load acceptance test event performed on a unit per ASME B30/LOLER 1998 requirements.';
-    displayName: 'Proof Load Test';
+    objectSet: Isic2816Receipt.ObjectSet;
+    props: Isic2816Receipt.Props;
+    linksType: Isic2816Receipt.Links;
+    strictProps: Isic2816Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2816Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2816.';
+    displayName: 'ISIC-2816 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,24 @@ export interface ProofLoadTest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certificates: $ObjectMetadata.Link<LoadTestCertificate, true>;
-      governorPolicy: $ObjectMetadata.Link<GovernorPolicy, false>;
-      unitIntakeRecord: $ObjectMetadata.Link<UnitIntakeRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2816SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +187,9 @@ export interface ProofLoadTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeflectionMm'
-       */
-      deflectionMm: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +205,39 @@ export interface ProofLoadTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PassResult'
+       *   display name: 'OntologyVerificationState'
        */
-      passResult: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestDurationSeconds'
+       *   display name: 'ReceiptId'
        */
-      testDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestLoadKg'
+       *   display name: 'RepositoryAnchorId'
        */
-      testLoadKg: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestTimestamp'
+       *   display name: 'RootCid'
        */
-      testTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface ProofLoadTest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProofLoadTest';
+    rid: 'ri.Isic2816Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProofLoadTest = {
+export const Isic2816Receipt = {
   type: 'object',
-  apiName: 'ProofLoadTest',
+  apiName: 'Isic2816Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProofLoadTest',
+    rid: 'ri.Isic2816Receipt',
   },
-} satisfies ProofLoadTest & { internalDoNotUseMetadata: { rid: string } } as ProofLoadTest;
+} satisfies Isic2816Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2816Receipt;

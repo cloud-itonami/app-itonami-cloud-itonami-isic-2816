@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-2816" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-281-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.liftingequipmentmanufacture" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic2816" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic2816" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Lifting & Handling Equipment Manufacture Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 2816: unit intake, ASME B30/LOLER 1998 proof-load acceptance testing, and load-test-certificate issuance for a community lifting-equipment plant." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/lifting-equipment-manufacture-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-2816 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-2816: cloud-itonami-isic-2816" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic2816ToRepositoryAnchor",
+    "fromObject": "Isic2816SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic2816ToCanonicalParent",
+    "fromObject": "Isic2816SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-2816-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "UnitIntakeRecord": "entityId",
-  "DesignRuleSet": "entityId",
-  "ProofLoadTest": "entityId",
-  "LoadTestCertificate": "entityId",
-  "RobotDispatchOrder": "entityId",
-  "GovernorPolicy": "entityId"
+  "Isic2816SchemeEntry": "schemeEntryId",
+  "Isic2816ConceptNode": "conceptNodeId",
+  "Isic2816CrosswalkEdge": "crosswalkEdgeId",
+  "Isic2816Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-unit-intake": {
-    "objectType": "UnitIntakeRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic2816SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "conduct-proof-load-test": {
-    "objectType": "ProofLoadTest",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic2816ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "issue-load-test-certificate": {
-    "objectType": "LoadTestCertificate",
-    "primaryKey": "entityId"
-  },
-  "dispatch-robot-for-unit": {
-    "objectType": "RobotDispatchOrder",
-    "primaryKey": "entityId"
-  },
-  "activate-governor-policy": {
-    "objectType": "GovernorPolicy",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic2816CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
