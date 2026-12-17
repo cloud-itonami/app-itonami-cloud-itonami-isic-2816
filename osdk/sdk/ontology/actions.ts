@@ -1,5 +1,3 @@
-export { activateGovernorPolicy } from './actions/activateGovernorPolicy.js';
-export { conductProofLoadTest } from './actions/conductProofLoadTest.js';
-export { dispatchRobotForUnit } from './actions/dispatchRobotForUnit.js';
-export { issueLoadTestCertificate } from './actions/issueLoadTestCertificate.js';
-export { registerUnitIntake } from './actions/registerUnitIntake.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
